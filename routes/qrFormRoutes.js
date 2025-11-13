@@ -43,13 +43,13 @@ const generateQRCode = async (data) => {
     const logoPath = path.join(__dirname, '../assets/logo.png'); // Update this path
     const logo = await loadImage(logoPath);
     
-    // Calculate logo size (about 20% of QR code size)
-    const logoSize = qrSize * 0.2;
+    // Reduced logo size by additional 15% (from 15% to about 12.75% of QR code size)
+    const logoSize = qrSize * 0.15 * 0.85; // 15% reduced by another 15%
     const logoX = (qrSize - logoSize) / 2;
     const logoY = (qrSize - logoSize) / 2;
     
     // Optional: Add white background behind logo for better visibility
-    const padding = 10;
+    const padding = 6; // Reduced padding to match smaller logo
     ctx.fillStyle = 'white';
     ctx.fillRect(
       logoX - padding, 
